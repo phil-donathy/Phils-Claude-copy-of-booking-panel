@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dublin - Skyscanner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f1f2f8;
+      color: #161616;
+      font-size: 14px;
+      line-height: 1.43;
+    }
+
+    /* Header */
+    .header {
+      background: #05203c;
+      color: white;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .back-link {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .logo-icon {
+      width: 20px;
+      height: 20px;
+    }
+    .save-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    .header-main {
+      padding: 16px 24px 20px;
+    }
+    .destination {
+      font-size: 36px;
+      font-weight: 700;
+      color: #00d4c8;
+      margin-bottom: 4px;
+    }
+    .trip-meta {
+      font-size: 14px;
+      color: rgba(255,255,255,0.9);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Layout */
+    .container {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+      gap: 24px;
+    }
+    .left { flex: 1; max-width: 520px; }
+    .right { width: 360px; }
+
+    /* Section */
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* Read Before */
+    .accordion {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .accordion-label { color: #626971; font-size: 14px; }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .filter-label { color: #626971; font-size: 14px; }
+    .chip {
+      background: white;
+      border: 1px solid #dddde5;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: #0062e3; }
+    .chip svg { width: 18px; height: 18px; color: #626971; }
+
+    /* Provider Card */
+    .provider {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .provider-left { flex: 1; }
+    .provider-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+    .provider-name { font-weight: 700; font-size: 15px; }
+    .provider-type { color: #626971; font-size: 14px; }
+    .badge {
+      background: #0062e3;
+      color: white;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+    .badge svg { width: 12px; height: 12px; }
+    .info-icon {
+      width: 16px;
+      height: 16px;
+      color: #626971;
+      cursor: help;
+    }
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .star { color: #ffc800; }
+    .rating-num { font-weight: 600; }
+    .rating-count { color: #0062e3; text-decoration: underline; cursor: pointer; font-size: 13px; }
+    .support {
+      color: #626971;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .support svg { width: 16px; height: 16px; color: #00a698; }
+    .bags {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+    }
+    .bag-icon {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      color: #626971;
+    }
+    .bag-icon.no svg { color: #b0b0b0; }
+    .bag-icon .x { color: #d32f2f; font-size: 12px; font-weight: 600; }
+    .bag-icon .q { color: #626971; font-size: 12px; }
+    .bag-icon svg { width: 20px; height: 20px; }
+    .fare-link { color: #0062e3; font-size: 14px; margin-left: 8px; cursor: pointer; }
+    .provider-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .price { font-size: 24px; font-weight: 700; }
+    .select-btn {
+      background: #00a698;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .select-btn:hover { background: #008f82; }
+
+    /* Flight Details Card */
+    .flight-card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .flight-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .flight-card-title { font-size: 18px; font-weight: 700; }
+    .times-note { font-size: 12px; color: #626971; }
+
+    /* Flight Row */
+    .flight-section { margin-bottom: 16px; }
+    .flight-label {
+      font-size: 14px;
+      color: #626971;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .flight-label span { color: #161616; font-weight: 400; }
+    .flight-bar {
+      background: #f1f2f8;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .flight-bar:hover { background: #e8e9f0; }
+    .airline { font-size: 13px; color: #626971; min-width: 50px; }
+    .time-block { text-align: center; }
+    .time { font-size: 20px; font-weight: 700; }
+    .code { font-size: 13px; color: #626971; }
+    .duration-block {
+      flex: 1;
+      text-align: center;
+    }
+    .dur-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .dur-text { font-size: 13px; color: #626971; }
+    .dur-line { width: 50px; height: 2px; background: #c4c8cc; }
+    .direct { font-size: 12px; color: #00a698; font-weight: 600; }
+    .expand-arrow { color: #0062e3; margin-left: auto; }
+
+    /* Timeline */
+    .timeline {
+      border: 1px solid #dddde5;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+    .timeline-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .airline-logo {
+      width: 24px;
+      height: 24px;
+      background: #073590;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .airline-logo svg { width: 16px; height: 16px; color: white; }
+    .flight-code { font-size: 14px; color: #626971; }
+    .tl-row {
+      display: flex;
+      align-items: flex-start;
+      position: relative;
+      padding-left: 24px;
+      min-height: 24px;
+    }
+    .tl-row::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border: 3px solid #00a698;
+      border-radius: 50%;
+      background: white;
+    }
+    .tl-row.end::before { background: #00a698; }
+    .tl-row:not(.end)::after {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 20px;
+      width: 2px;
+      height: 48px;
+      background: #dddde5;
+    }
+    .tl-time { font-weight: 600; min-width: 50px; font-size: 14px; }
+    .tl-loc { font-size: 14px; }
+    .tl-meta {
+      padding-left: 24px;
+      margin: 8px 0;
+      font-size: 13px;
+      color: #626971;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tl-meta svg { width: 14px; height: 14px; }
+    .tl-info {
+      padding-left: 24px;
+      margin-bottom: 12px;
+    }
+    .tl-info a {
+      color: #0062e3;
+      font-size: 13px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tl-info svg { width: 14px; height: 14px; }
+    .tl-summary {
+      border-top: 1px solid #dddde5;
+      padding-top: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #626971;
+    }
+
+    /* Complete Trip */
+    .complete-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+    .promo {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      margin-bottom: 16px;
+    }
+    .promo-img {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .promo-img.hotel {
+      background: linear-gradient(to bottom, #1a1a2e 0%, #16213e 50%, #e67e22 85%, #f39c12 100%);
+    }
+    .promo-img.car { background: #d4e9f7; }
+    .promo-img .icon { font-size: 48px; }
+    .promo-body { padding: 16px; }
+    .promo-q { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+    .promo-desc { font-size: 14px; color: #626971; margin-bottom: 12px; }
+    .promo-footer { display: flex; justify-content: space-between; align-items: center; }
+    .promo-price { font-size: 14px; color: #626971; }
+    .promo-price b { color: #00a698; font-size: 18px; }
+    .promo-btn {
+      background: white;
+      border: 1px solid #dddde5;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .promo-btn:hover { border-color: #0062e3; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <a href="#" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to results
+      </a>
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#00d4c8"/><path d="M7 12l4 4 6-6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Skyscanner
+      </div>
+      <button class="save-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Save
+      </button>
+    </div>
+    <div class="header-main">
+      <h1 class="destination">Dublin</h1>
+      <p class="trip-meta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        1 traveller · Return · Economy class
+      </p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="left">
+      <h2 class="section-title">Book your ticket</h2>
+
+      <div class="accordion">
+        <span class="accordion-label">Read before booking</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#626971" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+
+      <div class="filters">
+        <span class="filter-label">Must include</span>
+        <div class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+          Cabin bag
+        </div>
+        <div class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 22v-2M15 22v-2M9 2v2M15 2v2"/></svg>
+          Checked bag
+        </div>
+      </div>
+
+      <!-- Kiwi.com -->
+      <div class="provider">
+        <div class="provider-left">
+          <div class="provider-header">
+            <span class="provider-name">Kiwi.com</span>
+            <span class="badge">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
+              Recommended provider
+            </span>
+            <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="rating-num">4.5</span>/5
+            <span class="rating-count">11,859</span>
+          </div>
+          <div class="support">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            24/7 customer support
+          </div>
+          <div class="bags">
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="fare-link">Fare details</span>
+          </div>
+        </div>
+        <div class="provider-right">
+          <span class="price">£63</span>
+          <button class="select-btn">Select</button>
+        </div>
+      </div>
+
+      <!-- Ryanair -->
+      <div class="provider">
+        <div class="provider-left">
+          <div class="provider-header">
+            <span class="provider-name">Ryanair</span>
+            <span class="provider-type">Airline</span>
+          </div>
+          <div class="bags">
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="fare-link">More fares</span>
+          </div>
+        </div>
+        <div class="provider-right">
+          <span class="price">£65</span>
+          <button class="select-btn">Select</button>
+        </div>
+      </div>
+
+      <!-- Expedia -->
+      <div class="provider">
+        <div class="provider-left">
+          <div class="provider-header">
+            <span class="provider-name">Expedia</span>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="rating-num">4.7</span>/5
+            <span class="rating-count">9,389</span>
+          </div>
+          <div class="support">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            24/7 live chat and telephone support
+          </div>
+          <div class="bags">
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="fare-link">Fare details</span>
+          </div>
+        </div>
+        <div class="provider-right">
+          <span class="price">£65</span>
+          <button class="select-btn">Select</button>
+        </div>
+      </div>
+
+      <!-- BudgetAir -->
+      <div class="provider">
+        <div class="provider-left">
+          <div class="provider-header">
+            <span class="provider-name">BudgetAir</span>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="rating-num">4.0</span>/5
+            <span class="rating-count">8,593</span>
+          </div>
+          <div class="support">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            24/7 live chat and telephone support
+          </div>
+          <div class="bags">
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="fare-link">Fare details</span>
+          </div>
+        </div>
+        <div class="provider-right">
+          <span class="price">£67</span>
+          <button class="select-btn">Select</button>
+        </div>
+      </div>
+
+      <!-- Trip.com -->
+      <div class="provider">
+        <div class="provider-left">
+          <div class="provider-header">
+            <span class="provider-name">Trip.com</span>
+            <span class="badge">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
+              Recommended provider
+            </span>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="rating-num">4.9</span>/5
+            <span class="rating-count">28,483</span>
+          </div>
+          <div class="support">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            24/7 live chat and telephone support
+          </div>
+          <div class="bags">
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="fare-link">More fares</span>
+          </div>
+        </div>
+        <div class="provider-right">
+          <span class="price">£69</span>
+          <button class="select-btn">Select</button>
+        </div>
+      </div>
+
+      <!-- Booking.com -->
+      <div class="provider">
+        <div class="provider-left">
+          <div class="provider-header">
+            <span class="provider-name">Booking.com</span>
+            <span class="badge">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
+              Recommended provider
+            </span>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="rating-num">4.9</span>/5
+            <span class="rating-count">15,876</span>
+          </div>
+          <div class="support">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            24/7 live chat and telephone support
+          </div>
+          <div class="bags">
+            <span class="bag-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+              <span class="q">?</span>
+            </span>
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="fare-link">Fare details</span>
+          </div>
+        </div>
+        <div class="provider-right">
+          <span class="price">£70</span>
+          <button class="select-btn">Select</button>
+        </div>
+      </div>
+
+      <!-- Mytrip -->
+      <div class="provider">
+        <div class="provider-left">
+          <div class="provider-header">
+            <span class="provider-name">Mytrip</span>
+            <span class="badge">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
+              Recommended provider
+            </span>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="rating-num">4.4</span>/5
+            <span class="rating-count">14,764</span>
+          </div>
+          <div class="support">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            24/7 live chat and telephone support
+          </div>
+          <div class="bags">
+            <span class="bag-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+              <span class="q">?</span>
+            </span>
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="fare-link">More fares</span>
+          </div>
+        </div>
+        <div class="provider-right">
+          <span class="price">£77</span>
+          <button class="select-btn">Select</button>
+        </div>
+      </div>
+
+      <!-- Gotogate -->
+      <div class="provider">
+        <div class="provider-left">
+          <div class="provider-header">
+            <span class="provider-name">Gotogate</span>
+            <span class="badge">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
+              Recommended provider
+            </span>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="rating-num">4.5</span>/5
+            <span class="rating-count">8,882</span>
+          </div>
+          <div class="support">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            24/7 live chat and telephone support
+          </div>
+          <div class="bags">
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="bag-icon no">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+              <span class="x">✗</span>
+            </span>
+            <span class="fare-link">More fares</span>
+          </div>
+        </div>
+        <div class="provider-right">
+          <span class="price">£89</span>
+          <button class="select-btn">Select</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="flight-card">
+        <div class="flight-card-header">
+          <span class="flight-card-title">Flight details</span>
+          <span class="times-note">all times are local</span>
+        </div>
+
+        <!-- Outbound -->
+        <div class="flight-section">
+          <div class="flight-label">Outbound <span>Thu, 2 Apr 2026</span></div>
+          <div class="flight-bar">
+            <span class="airline">Ryanair</span>
+            <div class="time-block">
+              <div class="time">13:00</div>
+              <div class="code">LTN</div>
+            </div>
+            <div class="duration-block">
+              <div class="dur-row">
+                <span class="dur-text">1h 20</span>
+                <span class="dur-line"></span>
+              </div>
+              <div class="direct">Direct</div>
+            </div>
+            <div class="time-block">
+              <div class="time">14:20</div>
+              <div class="code">DUB</div>
+            </div>
+            <svg class="expand-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="timeline">
+            <div class="timeline-header">
+              <div class="airline-logo">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+              </div>
+              <span class="flight-code">Ryanair · FR338</span>
+            </div>
+            <div class="tl-row">
+              <span class="tl-time">13:00</span>
+              <span class="tl-loc">LTN London Luton</span>
+            </div>
+            <div class="tl-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              1h 20
+            </div>
+            <div class="tl-info">
+              <a href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                Show info
+              </a>
+            </div>
+            <div class="tl-row end">
+              <span class="tl-time">14:20</span>
+              <span class="tl-loc">DUB Dublin</span>
+            </div>
+            <div class="tl-summary">Arrives: Thu, 2 Apr 2026 | Journey duration: 1h 20</div>
+          </div>
+        </div>
+
+        <!-- Return -->
+        <div class="flight-section">
+          <div class="flight-label">Return <span>Thu, 9 Apr 2026</span></div>
+          <div class="flight-bar">
+            <span class="airline">Ryanair</span>
+            <div class="time-block">
+              <div class="time">11:20</div>
+              <div class="code">DUB</div>
+            </div>
+            <div class="duration-block">
+              <div class="dur-row">
+                <span class="dur-text">1h 15</span>
+                <span class="dur-line"></span>
+              </div>
+              <div class="direct">Direct</div>
+            </div>
+            <div class="time-block">
+              <div class="time">12:35</div>
+              <div class="code">LTN</div>
+            </div>
+            <svg class="expand-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="timeline">
+            <div class="timeline-header">
+              <div class="airline-logo">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+              </div>
+              <span class="flight-code">Ryanair · FR337</span>
+            </div>
+            <div class="tl-row">
+              <span class="tl-time">11:20</span>
+              <span class="tl-loc">DUB Dublin</span>
+            </div>
+            <div class="tl-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              1h 15
+            </div>
+            <div class="tl-info">
+              <a href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                Show info
+              </a>
+            </div>
+            <div class="tl-row end">
+              <span class="tl-time">12:35</span>
+              <span class="tl-loc">LTN London Luton</span>
+            </div>
+            <div class="tl-summary">Arrives: Thu, 9 Apr 2026 | Journey duration: 1h 15</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete Your Trip -->
+      <h3 class="complete-title">Complete your trip</h3>
+
+      <div class="promo">
+        <div class="promo-img hotel">
+          <span class="icon">☀️</span>
+        </div>
+        <div class="promo-body">
+          <div class="promo-q">Need a place to stay in Dublin?</div>
+          <div class="promo-desc">Explore hotels in the best spots in Dublin.</div>
+          <div class="promo-footer">
+            <div class="promo-price">Rooms from <b>£31</b> per night</div>
+            <button class="promo-btn">Explore hotels</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo">
+        <div class="promo-img car">
+          <span class="icon">🚗</span>
+        </div>
+        <div class="promo-body">
+          <div class="promo-q">Car hire in Dublin</div>
+          <div class="promo-desc">Skip the crowds on public transport and relax on the road.</div>
+          <div class="promo-footer">
+            <div class="promo-price">Cars from <b>£17</b> per day</div>
+            <button class="promo-btn">Find a car</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
